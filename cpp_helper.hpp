@@ -12,6 +12,18 @@
 #include <vector>
 #include <iostream>
 
+// __device__/__host__ are only meaningful to a GPU compiler (hipcc/nvcc).
+// Host-only builds - notably MSVC on Windows, where no HIP toolchain is
+// involved - must see these as ordinary functions.
+#if !defined(__HIP__) && !defined(__CUDACC__) && !defined(__HIPCC__)
+#ifndef __device__
+#define __device__
+#endif
+#ifndef __host__
+#define __host__
+#endif
+#endif
+
 namespace cpp_helper {
 
 template<typename T1, typename T2, typename... Ts>
